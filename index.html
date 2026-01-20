@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Plataforma Iguana Nova Tá Pagando</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#fff;overflow-x:hidden;background:#1a0033;}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#2a003f;border-bottom:3px solid #ff00ff;box-shadow:0 0 15px #ff00ff;position:relative;z-index:10;}
+.logo{font-size:22px;font-weight:bold;color:#ff00ff;text-shadow:0 0 15px #ff00ff;animation:piscaVerde 2s infinite;}
+nav a{margin-left:20px;text-decoration:none;font-weight:bold;color:#ffd700;text-shadow:0 0 10px #ffd700;cursor:pointer;}
+nav a:hover{color:#00bfff;text-shadow:0 0 15px #00bfff;}
+nav a::after{content:"📱";margin-left:5px;animation:piscaAmarelo 2s infinite;}
+.section{padding:35px;display:none;position:relative;z-index:1;background:rgba(50,0,80,0.85);background-size:cover;background-position:center;min-height:80vh;border-radius:10px;box-shadow:0 0 25px #ff00ff inset;}
+.section.active{display:block;}
+h2{color:#ff00ff;text-shadow:0 0 15px #ff00ff;margin-bottom:15px;animation:piscaAmarelo 2s infinite;}
+table{width:100%;border-collapse:collapse;background:rgba(5,0,8,0.8);margin-bottom:20px;}
+th,td{padding:14px;border:2px solid #39ff14;text-align:center;}
+th{background:rgba(26,0,51,0.9);color:#00ffea;text-shadow:0 0 10px #00ffea;}
+td{color:#fff;}
+.roleta-box{text-align:center;background:rgba(18,0,26,0.85);padding:30px;border-radius:12px;box-shadow:0 0 25px #ff00ff;margin-bottom:20px;position:relative;}
+#roleta{width:250px;height:250px;border-radius:50%;border:8px solid #bb00ff;margin:auto;box-shadow:0 0 20px #bb00ff;position:relative;overflow:hidden;transition:transform 2s cubic-bezier(0.33,1,0.68,1);}
+.roleta img{width:60px;height:60px;position:absolute;top:50%;left:50%;transform-origin:-100px 0;}
+button{margin-top:20px;padding:12px 30px;background:#39ff14;border:none;font-weight:bold;cursor:pointer;box-shadow:0 0 15px #39ff14;}
+button:hover{background:#ffd700;box-shadow:0 0 20px #ffd700;}
+#resultado{margin-top:20px;font-size:18px;color:#00bfff;text-shadow:0 0 15px #00bfff;animation:piscaAzul 1.8s infinite;}
+iframe{width:100%;height:70vh;border:3px solid #39ff14;border-radius:8px;margin-bottom:15px;background:#000;}
+.iguana,.objeto{position:absolute;width:60px;height:60px;animation:piscaVerde 1.5s infinite;z-index:5;}
+.anuncio{position:fixed;bottom:20px;right:20px;background:#ff00ff;color:#fff;padding:15px 25px;border-radius:12px;box-shadow:0 0 20px #ff00ff;display:none;z-index:999;font-weight:bold;animation:piscaAmarelo 1.5s infinite;}
+.particle{position:absolute;width:30px;height:30px;pointer-events:none;z-index:999;}
+footer{text-align:center;padding:20px;background:#000;font-size:12px;color:#bbb;}
+@keyframes piscaVerde{0%,100%{opacity:1;}50%{opacity:0.5;}}
+@keyframes piscaAmarelo{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes piscaAzul{0%,100%{opacity:1;}50%{opacity:0.6;}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🦎 IGUANA NOVA TÁ PAGANDO</div>
+<nav>
+<a onclick="showSection('inicio')">Início</a>
+<a onclick="showSection('apostas')">Apostas</a>
+<a onclick="showSection('estatisticas')">Estatísticas</a>
+<a onclick="showSection('ajuda')">Ajuda</a>
+<a onclick="showSection('sobre')">Sobre</a>
+</nav>
+</header>
+
+<!-- INÍCIO -->
+<div id="inicio" class="section active">
+<h2>🎰 Bingo Interativo</h2>
+<p>Clique nos números para marcar. Complete uma linha, coluna ou diagonal para ganhar!</p>
+<div id="bingo-container" style="text-align:center; margin-bottom:20px;"></div>
+<button onclick="gerarBingo()">Gerar Novo Bingo</button>
+<div id="bingo-prize" style="margin-top:20px; font-size:20px; color:#ff00ff; text-shadow:0 0 15px #ff00ff;"></div>
+
+<h2>🎡 Roleta da Iguana</h2>
+<div class="roleta-box">
+<div id="roleta">
+<img src="https://i.imgur.com/0Zzzyh0.png" style="transform:rotate(0deg) translateX(100px) rotate(0deg);">
+<img src="https://i.imgur.com/4yq1RrL.png" style="transform:rotate(90deg) translateX(100px) rotate(-90deg);">
+<img src="https://i.imgur.com/I6eQmT8.png" style="transform:rotate(180deg) translateX(100px) rotate(-180deg);">
+<img src="https://i.imgur.com/ta8bVjS.png" style="transform:rotate(270deg) translateX(100px) rotate(-270deg);">
+</div>
+<button onclick="girarRoleta()">GIRAR ROLETA</button>
+<p id="resultado"></p>
+</div>
+</div>
+
+<!-- APOSTAS -->
+<div id="apostas" class="section">
+<h2>Apostas</h2>
+<iframe src="https://jogadoresanonimos.com.br/"></iframe>
+</div>
+
+<!-- ESTATÍSTICAS -->
+<div id="estatisticas" class="section">
+<h2>Estatísticas</h2>
+<iframe src="https://www.youtube.com/@umjovemperdido/videos"></iframe>
+<iframe src="https://cnte.org.br/noticias/jogos-de-azar-se-popularizam-entre-alunos-e-comprometem-o-ensino-em-sala-de-aula-f872"></iframe>
+</div>
+
+<!-- AJUDA -->
+<div id="ajuda" class="section">
+<h2>Ajuda</h2>
+<iframe src="https://g1.globo.com/economia/noticia/2025/10/01/governo-publica-norma-para-impedir-beneficiarios-do-bolsa-familia-e-bpc-de-fazer-novos-depositos-em-contas-nas-bets.ghtml"></iframe>
+<iframe src="https://vivapremium.com.br/blog/vicio-em-jogos-10-passos-para-se-libertar-do-problema/"></iframe>
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="section">
+<h2>Sobre o Criador</h2>
+<p>Este site foi criado por: <strong>SEU NOME AQUI</strong></p>
+<h3>Fontes utilizadas:</h3>
+<ul>
+<li>Estadão</li>
+<li>Jogadores Anônimos</li>
+<li>YouTube - Um Jovem Perdido</li>
+<li>CNTE</li>
+<li>G1</li>
+<li>Viva Premium</li>
+</ul>
+</div>
+
+<div class="anuncio" id="anuncio">🎉 Novo prêmio disponível! Clique aqui!</div>
+<footer>© Plataforma Iguana Nova Tá Pagando</footer>
+
+<script>
+/* Abas */
+function showSection(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* Roleta contínua */
+let roletaAng=0;
+function animRoleta(){ roletaAng+=1; document.getElementById('roleta').style.transform='rotate('+roletaAng+'deg)'; requestAnimationFrame(animRoleta);}
+animRoleta();
+
+/* Gira roleta */
+function girarRoleta(){
+const resultado=document.getElementById('resultado');
+const premios=["Iguana","Celular","Dinheiro","Presente"];
+resultado.innerText="RESULTADO: "+premios[Math.floor(Math.random()*premios.length)];
+const audio=new Audio('https://www.soundjay.com/button/sounds/button-16.mp3'); audio.play();
+for(let i=0;i<30;i++){criarParticula();}
+}
+
+/* Criar partículas */
+function criarParticula(){
+const imgs=['https://i.imgur.com/0Zzzyh0.png','https://i.imgur.com/4yq1RrL.png','https://i.imgur.com/I6eQmT8.png','https://i.imgur.com/ta8bVjS.png'];
+const div=document.createElement('div');div.className='particle';
+div.style.left=Math.random()*100+'vw';div.style.top='-30px';
+div.innerHTML='<img src="'+imgs[Math.floor(Math.random()*imgs.length)]+'" width="30">';
+document.body.appendChild(div);
+let top=-30;const anim=setInterval(()=>{top+=4;div.style.top=top+'px';if(top>window.innerHeight){clearInterval(anim);div.remove();}},15);
+}
+
+/* Objetos aleatórios */
+function criarObjeto(){
+const imgs=['https://i.imgur.com/0Zzzyh0.png','https://i.imgur.com/4yq1RrL.png','https://i.imgur.com/I6eQmT8.png','https://i.imgur.com/ta8bVjS.png'];
+const div=document.createElement('div');div.className='objeto';
+div.style.left=Math.random()*90+'vw';div.style.top='-60px';
+div.innerHTML='<img src="'+imgs[Math.floor(Math.random()*imgs.length)]+'" width="60">';
+document.body.appendChild(div);
+let top=-60;const anim=setInterval(()=>{top+=2;div.style.top=top+'px';if(top>window.innerHeight){clearInterval(anim);div.remove();}},15);}
+setInterval(criarObjeto,7000);
+
+/* Iguanas surgindo */
+function criarIguana(){
+const div=document.createElement('div');div.className='iguana';
+div.style.left=Math.random()*90+'vw';div.style.top=Math.random()*80+'vh';
+div.innerHTML='<img src="https://i.imgur.com/0Zzzyh0.png" width="60">';
+document.body.appendChild(div);setTimeout(()=>div.remove(),15000);}
+setInterval(criarIguana,120000);
+
+/* Anúncios */
+function mostrarAnuncio(){
+const an=document.getElementById('anuncio');an.style.display='block';setTimeout(()=>an.style.display='none',10000);}
+setInterval(mostrarAnuncio,120000);
+
+/* BINGO INTERATIVO */
+let bingoTabela = [];
+const tamanho = 5;
+function gerarBingo(){
+const container = document.getElementById("bingo-container"); container.innerHTML = ""; bingoTabela = [];
+let numeros = [];
+for(let i=1;i<=75;i++) numeros.push(i); numeros = numeros.sort(()=>Math.random()-0.5);
+for(let i=0;i<tamanho;i++){
+bingoTabela[i] = []; const row = document.createElement("div"); row.style.display = "flex"; row.style.justifyContent = "center"; row.style.marginBottom = "5px";
+for(let j=0;j<tamanho;j++){
+const cell = document.createElement("div"); cell.style.width = "50px"; cell.style.height = "50px"; cell.style.lineHeight = "50px"; cell.style.margin = "2px";
+cell.style.background = "#320050"; cell.style.color = "#fff"; cell.style.fontWeight = "bold"; cell.style.cursor = "pointer"; cell.style.border = "2px solid #39ff14";
+let numero = numeros.pop(); if(i===2 && j===2){numero="🎁"; cell.style.background="#ff00ff";}
+cell.innerText = numero; cell.onclick = ()=>marcarCelula(i,j,cell);
+row.appendChild(cell); bingoTabela[i][j]= {num: numero, marcado: false};
+}
+container.appendChild(row);
+}
+document.getElementById("bingo-prize").innerHTML = "";
+}
+
+function marcarCelula(i,j,cell){ if(bingoTabela[i][j].num==="🎁") return; bingoTabela[i][j].marcado = !bingoTabela[i][j].marcado; cell.style.background = bingoTabela[i][j].marcado ? "#ffd700" : "#320050"; verificarBingo();}
+
+function verificarBingo(){
+for(let i=0;i<tamanho;i++){if(bingoTabela[i].every(c=>c.marcado || c.num==="🎁")) return premiar();}
+for(let j=0;j<tamanho;j++){let col=true;for(let i=0;i<tamanho;i++){if(!bingoTabela[i][j].marcado && bingoTabela[i][j].num!=="🎁"){col=false; break;}} if(col) return premiar();}
+let diag1=true, diag2=true; for(let i=0;i<tamanho;i++){if(!bingoTabela[i][i].marcado && bingoTabela[i][i].num!=="🎁") diag1=false; if(!bingoTabela[i][tamanho-1-i].marcado && bingoTabela[i][tamanho-1-i].num!=="🎁") diag2=false;} if(diag1 || diag2) return premiar();
+}
+
+function premiar(){
+const premios = ["Super Iguana","iPhone","R$ 100.000","Presente Surpresa"];
+const premio = premios[Math.floor(Math.random()*premios.length)];
+const div = document.getElementById("bingo-prize");
+div.innerHTML = `🎉 PARABÉNS! Você ganhou: ${premio} 🎉<br><img src="${getPremioImg(premio)}" width="100">`;
+}
+
+function getPremioImg(premio){
+switch(premio){
+case "Super Iguana": return "https://i.imgur.com/0Zzzyh0.png";
+case "iPhone": return "https://i.imgur.com/4yq1RrL.png";
+case "R$ 100.000": return "https://i.imgur.com/I6eQmT8.png";
+case "Presente Surpresa": return "https://i.imgur.com/ta8bVjS.png";
+default: return "";
+}
+}
+gerarBingo();
+</script>
+</body>
+</html>
